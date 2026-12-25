@@ -1,0 +1,20 @@
+{
+  "name": "pepepet-adoption",
+  "private": true,
+  "version": "1.0.0",
+  "description": "PepePet adoption platform: WordPress block theme and companion plugin.",
+  "type": "module",
+  "scripts": {
+    "build": "npm run build:css && npm run build:editor",
+    "build:css": "tailwindcss -i ./wp-content/themes/pepepet/assets/src/main.css -o ./wp-content/themes/pepepet/assets/css/main.css --minify",
+    "build:editor": "tailwindcss -i ./wp-content/themes/pepepet/assets/src/editor.css -o ./wp-content/themes/pepepet/assets/css/editor.css --minify",
+    "dev": "tailwindcss -i ./wp-content/themes/pepepet/assets/src/main.css -o ./wp-content/themes/pepepet/assets/css/main.css --watch",
+    "up": "docker compose up -d",
+    "down": "docker compose down",
+    "wp": "docker compose run --rm wpcli wp"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

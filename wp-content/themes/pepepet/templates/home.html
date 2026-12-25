@@ -1,0 +1,53 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","anchor":"content","className":"pp-main pp-blog","layout":{"type":"default"}} -->
+<main id="content" class="wp-block-group pp-main pp-blog">
+	<!-- wp:group {"className":"pp-container","layout":{"type":"default"}} -->
+	<div class="wp-block-group pp-container">
+		<!-- wp:group {"className":"pp-blog__head","layout":{"type":"default"}} -->
+		<div class="wp-block-group pp-blog__head">
+			<!-- wp:heading {"level":1,"className":"pp-blog__title"} -->
+			<h1 class="wp-block-heading pp-blog__title">مجله PepePet</h1>
+			<!-- /wp:heading -->
+			<!-- wp:paragraph {"className":"pp-blog__sub"} -->
+			<p class="pp-blog__sub">راهنمای نگهداری، رفتار و سرپرستی مسئولانه‌ی حیوانات خانگی.</p>
+			<!-- /wp:paragraph -->
+		</div>
+		<!-- /wp:group -->
+
+		<!-- wp:query {"queryId":1,"query":{"inherit":true},"className":"pp-article-query"} -->
+		<div class="wp-block-query pp-article-query">
+			<!-- wp:post-template {"className":"pp-article-grid"} -->
+				<!-- wp:group {"tagName":"article","className":"pp-article-card","layout":{"type":"default"}} -->
+				<article class="wp-block-group pp-article-card">
+					<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"16/9","className":"pp-article-card__media"} /-->
+					<!-- wp:group {"className":"pp-article-card__meta","layout":{"type":"default"}} -->
+					<div class="wp-block-group pp-article-card__meta">
+						<!-- wp:post-terms {"term":"category"} /-->
+						<!-- wp:post-date /-->
+					</div>
+					<!-- /wp:group -->
+					<!-- wp:post-title {"level":2,"isLink":true,"className":"pp-article-card__title"} /-->
+					<!-- wp:post-excerpt {"excerptLength":26,"className":"pp-article-card__excerpt"} /-->
+				</article>
+				<!-- /wp:group -->
+			<!-- /wp:post-template -->
+
+			<!-- wp:query-pagination {"className":"pp-query-pagination","layout":{"type":"flex","justifyContent":"center"}} -->
+				<!-- wp:query-pagination-previous {"label":"قبلی"} /-->
+				<!-- wp:query-pagination-next {"label":"بعدی"} /-->
+			<!-- /wp:query-pagination -->
+
+			<!-- wp:query-no-results -->
+				<!-- wp:paragraph -->
+				<p>هنوز نوشته‌ای منتشر نشده است. به‌زودی راهنمای نگهداری و سرپرستی را اینجا می‌خوانید.</p>
+				<!-- /wp:paragraph -->
+			<!-- /wp:query-no-results -->
+		</div>
+		<!-- /wp:query -->
+	</div>
+	<!-- /wp:group -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

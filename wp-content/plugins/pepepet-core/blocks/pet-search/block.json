@@ -1,0 +1,13 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "pepepet/pet-search",
+  "title": "PepePet: Search panel",
+  "category": "pepepet",
+  "icon": "search",
+  "description": "Search form for the pet archive (keyword, type, location). Works without JavaScript.",
+  "textdomain": "pepepet-core",
+  "supports": { "html": false, "reusable": false },
+  "editorScript": "pepepet-core-blocks-editor",
+  "render": "file:./render.php"
+}

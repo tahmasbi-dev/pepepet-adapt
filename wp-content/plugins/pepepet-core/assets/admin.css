@@ -1,0 +1,72 @@
+/* PepePet Core admin styles */
+.pp-admin__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 14px 18px;
+	margin-bottom: 14px;
+}
+.pp-admin__field {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+.pp-admin__field label {
+	font-weight: 600;
+}
+.pp-admin__field--full {
+	margin-bottom: 12px;
+}
+.pp-admin__field--full textarea {
+	width: 100%;
+}
+.pp-admin__inline {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-weight: 400;
+}
+.pp-admin__heading {
+	margin: 18px 0 8px;
+	padding-top: 12px;
+	border-top: 1px solid #dcdcde;
+}
+.pp-admin__status {
+	width: 100%;
+}
+.pp-gallery-admin {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 8px;
+	margin: 0 0 10px;
+	padding: 0;
+	list-style: none;
+}
+.pp-gallery-admin__item {
+	position: relative;
+	margin: 0;
+}
+.pp-gallery-admin__item img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 1;
+	object-fit: cover;
+	border-radius: 6px;
+}
+.pp-gallery-admin__remove {
+	position: absolute;
+	inset-block-start: 4px;
+	inset-inline-end: 4px;
+	width: 22px;
+	height: 22px;
+	border: 0;
+	border-radius: 50%;
+	background: #b32d2e;
+	color: #fff;
+	line-height: 1;
+	cursor: pointer;
+}
+.pepepet-enquiry-message {
+	max-width: 70ch;
+	line-height: 1.8;
+	white-space: pre-wrap;
+}

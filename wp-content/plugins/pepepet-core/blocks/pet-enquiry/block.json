@@ -1,0 +1,13 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "pepepet/pet-enquiry",
+  "title": "PepePet: Enquiry panel",
+  "category": "pepepet",
+  "icon": "email-alt",
+  "description": "Adoption enquiry form for the current pet. The phone number stays private.",
+  "textdomain": "pepepet-core",
+  "supports": { "html": false, "reusable": false },
+  "editorScript": "pepepet-core-blocks-editor",
+  "render": "file:./render.php"
+}

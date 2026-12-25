@@ -1,0 +1,13 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "pepepet/related-posts",
+  "title": "PepePet: Related posts",
+  "category": "pepepet",
+  "icon": "admin-post",
+  "description": "Three articles from the same category as the current post.",
+  "textdomain": "pepepet-core",
+  "supports": { "html": false, "reusable": false },
+  "editorScript": "pepepet-core-blocks-editor",
+  "render": "file:./render.php"
+}

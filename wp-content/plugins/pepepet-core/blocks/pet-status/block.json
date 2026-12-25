@@ -1,0 +1,13 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "pepepet/pet-status",
+  "title": "PepePet: Status chip",
+  "category": "pepepet",
+  "icon": "yes",
+  "description": "Status label for the current pet (ready, pending, adopted, rejected).",
+  "textdomain": "pepepet-core",
+  "supports": { "html": false, "reusable": false },
+  "editorScript": "pepepet-core-blocks-editor",
+  "render": "file:./render.php"
+}

@@ -1,0 +1,82 @@
+/* PepePet design tokens — mirrors design/petkhuneh-design-system.md and theme.json. */
+@theme {
+  --color-ink-950: #152a27;
+  --color-forest-900: #123b34;
+  --color-forest-800: #185044;
+  --color-forest-700: #246653;
+  --color-mint-400: #79d6b3;
+  --color-mint-100: #e4f3ec;
+  --color-paper-100: #f6f4ee;
+  --color-paper-200: #eeece4;
+  --color-surface-0: #fffdf9;
+  --color-text-primary: #1d2e2b;
+  --color-text-secondary: #687570;
+  --color-border-subtle: #e2e5dd;
+  --color-clay-500: #c9785c;
+  --color-success: #247a58;
+  --color-warning: #a86718;
+  --color-danger: #b84e4a;
+
+  --font-sans: "Vazirmatn", "Inter", system-ui, sans-serif;
+
+  --text-display: clamp(2.25rem, 5vw, 3.25rem);
+  --text-display--line-height: 1.25;
+  --text-display--font-weight: 800;
+  --text-h1: clamp(2rem, 4vw, 2.75rem);
+  --text-h1--line-height: 1.35;
+  --text-h1--font-weight: 800;
+  --text-h2: clamp(1.625rem, 3vw, 2rem);
+  --text-h2--line-height: 1.4;
+  --text-h2--font-weight: 700;
+  --text-h3: clamp(1.25rem, 2.4vw, 1.5rem);
+  --text-h3--line-height: 1.45;
+  --text-h3--font-weight: 700;
+  --text-h4: clamp(1.0625rem, 1.2vw, 1.125rem);
+  --text-h4--line-height: 1.5;
+  --text-h4--font-weight: 600;
+  --text-body-lg: clamp(1rem, 1.2vw, 1.125rem);
+  --text-body-lg--line-height: 1.85;
+  --text-body: clamp(0.9375rem, 1.1vw, 1rem);
+  --text-body--line-height: 1.85;
+  --text-small: clamp(0.8125rem, 0.95vw, 0.875rem);
+  --text-small--line-height: 1.75;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.65;
+
+  --radius-control: 12px;
+  --radius-card: 16px;
+  --radius-panel: 24px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 1px 2px rgb(21 42 39 / 4%), 0 8px 24px rgb(21 42 39 / 5%);
+  --shadow-card-hover: 0 3px 8px rgb(21 42 39 / 6%), 0 14px 32px rgb(21 42 39 / 8%);
+
+  --breakpoint-xs: 480px;
+}
+
+:root {
+  color-scheme: light;
+  --container-wide: 1240px;
+  --container-reading: 720px;
+  --gutter: clamp(16px, 4vw, 56px);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-30: 120px;
+
+  --section-space: clamp(52px, 7vw, 96px);
+  --motion-fast: 160ms ease-out;
+  --motion-base: 200ms ease-out;
+  --header-height: 76px;
+  --focus-color: #246653;
+}

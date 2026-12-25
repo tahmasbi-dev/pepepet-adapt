@@ -1,0 +1,14 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./tokens.css";
+@import "./base.css";
+@import "./components.css";
+@import "./pages.css";
+
+@source "../../templates";
+@source "../../parts";
+@source "../../patterns";
+@source "../../inc";
+@source "../../assets/js";
+@source "../../../../plugins/pepepet-core/includes";
+@source "../../../../plugins/pepepet-core/blocks";

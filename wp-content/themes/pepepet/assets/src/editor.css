@@ -1,0 +1,49 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "./tokens.css";
+
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("../fonts/Vazirmatn-Variable.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+.editor-styles-wrapper {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.85;
+  color: var(--color-text-primary);
+  background-color: var(--color-paper-100);
+}
+
+.editor-styles-wrapper h1,
+.editor-styles-wrapper h2,
+.editor-styles-wrapper h3,
+.editor-styles-wrapper h4 {
+  color: var(--color-ink-950);
+}
+
+.editor-styles-wrapper a {
+  color: var(--color-forest-800);
+}
+
+.pp-block-placeholder {
+  padding: 16px;
+  border: 1px dashed #b8c4bf;
+  border-radius: 10px;
+  background: #f6f4ee;
+  color: #1d2e2b;
+  font-family: system-ui, sans-serif;
+}
+
+.pp-block-placeholder strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.pp-block-placeholder p {
+  margin: 0;
+  font-size: 12px;
+  color: #687570;
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "pepepet/breadcrumbs",
+  "title": "PepePet: Breadcrumbs",
+  "category": "pepepet",
+  "icon": "arrow-left",
+  "description": "Accessible breadcrumb trail for the current page.",
+  "textdomain": "pepepet-core",
+  "supports": { "html": false, "reusable": false },
+  "editorScript": "pepepet-core-blocks-editor",
+  "render": "file:./render.php"
+}

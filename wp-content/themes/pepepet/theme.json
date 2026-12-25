@@ -1,0 +1,187 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": true,
+    "useRootPaddingAwareAlignments": true,
+    "layout": {
+      "contentSize": "720px",
+      "wideSize": "1240px"
+    },
+    "color": {
+      "defaultPalette": false,
+      "defaultGradients": false,
+      "defaultDuotone": false,
+      "custom": false,
+      "customDuotone": false,
+      "customGradient": false,
+      "duotone": [],
+      "gradients": [],
+      "palette": [
+        { "slug": "ink-950", "name": "Ink 950", "color": "#152A27" },
+        { "slug": "forest-900", "name": "Forest 900", "color": "#123B34" },
+        { "slug": "forest-800", "name": "Forest 800", "color": "#185044" },
+        { "slug": "forest-700", "name": "Forest 700", "color": "#246653" },
+        { "slug": "mint-400", "name": "Mint 400", "color": "#79D6B3" },
+        { "slug": "mint-100", "name": "Mint 100", "color": "#E4F3EC" },
+        { "slug": "paper-100", "name": "Paper 100", "color": "#F6F4EE" },
+        { "slug": "paper-200", "name": "Paper 200", "color": "#EEECE4" },
+        { "slug": "surface-0", "name": "Surface 0", "color": "#FFFDF9" },
+        { "slug": "text-primary", "name": "Text Primary", "color": "#1D2E2B" },
+        { "slug": "text-secondary", "name": "Text Secondary", "color": "#687570" },
+        { "slug": "border-subtle", "name": "Border Subtle", "color": "#E2E5DD" },
+        { "slug": "clay-500", "name": "Clay 500", "color": "#C9785C" },
+        { "slug": "success", "name": "Success", "color": "#247A58" },
+        { "slug": "warning", "name": "Warning", "color": "#A86718" },
+        { "slug": "danger", "name": "Danger", "color": "#B84E4A" }
+      ]
+    },
+    "typography": {
+      "defaultFontSizes": false,
+      "fluid": true,
+      "fontStyle": false,
+      "fontWeight": true,
+      "letterSpacing": false,
+      "textDecoration": false,
+      "textTransform": false,
+      "dropCap": false,
+      "writingMode": false,
+      "fontFamilies": [
+        {
+          "slug": "vazirmatn",
+          "name": "Vazirmatn",
+          "fontFamily": "\"Vazirmatn\", \"Inter\", system-ui, sans-serif",
+          "fontFace": [
+            {
+              "fontFamily": "Vazirmatn",
+              "fontWeight": "100 900",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": ["file:./assets/fonts/Vazirmatn-Variable.woff2"]
+            }
+          ]
+        }
+      ],
+      "fontSizes": [
+        { "slug": "display", "name": "Display", "size": "3.25rem", "fluid": { "min": "2.25rem", "max": "3.25rem" } },
+        { "slug": "h1", "name": "Heading 1", "size": "2.75rem", "fluid": { "min": "2rem", "max": "2.75rem" } },
+        { "slug": "h2", "name": "Heading 2", "size": "2rem", "fluid": { "min": "1.625rem", "max": "2rem" } },
+        { "slug": "h3", "name": "Heading 3", "size": "1.5rem", "fluid": { "min": "1.25rem", "max": "1.5rem" } },
+        { "slug": "h4", "name": "Heading 4", "size": "1.125rem", "fluid": { "min": "1.0625rem", "max": "1.125rem" } },
+        { "slug": "body-lg", "name": "Body Large", "size": "1.125rem", "fluid": { "min": "1rem", "max": "1.125rem" } },
+        { "slug": "body", "name": "Body", "size": "1rem", "fluid": { "min": "0.9375rem", "max": "1rem" } },
+        { "slug": "small", "name": "Small", "size": "0.875rem", "fluid": { "min": "0.8125rem", "max": "0.875rem" } },
+        { "slug": "caption", "name": "Caption", "size": "0.75rem", "fluid": false }
+      ]
+    },
+    "spacing": {
+      "defaultSpacingSizes": false,
+      "units": ["px", "rem", "em", "%", "vw", "vh"],
+      "spacingSizes": [
+        { "slug": "4", "name": "4", "size": "4px" },
+        { "slug": "8", "name": "8", "size": "8px" },
+        { "slug": "12", "name": "12", "size": "12px" },
+        { "slug": "16", "name": "16", "size": "16px" },
+        { "slug": "20", "name": "20", "size": "20px" },
+        { "slug": "24", "name": "24", "size": "24px" },
+        { "slug": "32", "name": "32", "size": "32px" },
+        { "slug": "40", "name": "40", "size": "40px" },
+        { "slug": "48", "name": "48", "size": "48px" },
+        { "slug": "64", "name": "64", "size": "64px" },
+        { "slug": "80", "name": "80", "size": "80px" },
+        { "slug": "96", "name": "96", "size": "96px" },
+        { "slug": "120", "name": "120", "size": "120px" }
+      ]
+    },
+    "border": {
+      "color": true,
+      "radius": true,
+      "style": true,
+      "width": true
+    },
+    "shadow": {
+      "defaultPresets": false,
+      "presets": [
+        { "slug": "card", "name": "Card", "shadow": "0 1px 2px rgb(21 42 39 / 4%), 0 8px 24px rgb(21 42 39 / 5%)" },
+        { "slug": "card-hover", "name": "Card Hover", "shadow": "0 3px 8px rgb(21 42 39 / 6%), 0 14px 32px rgb(21 42 39 / 8%)" }
+      ]
+    },
+    "dimensions": {
+      "minHeight": true
+    },
+    "blocks": {
+      "core/button": {
+        "border": { "radius": true }
+      },
+      "core/site-title": {
+        "typography": { "fontSizes": [] }
+      }
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "var:preset|color|paper-100",
+      "text": "var:preset|color|text-primary"
+    },
+    "typography": {
+      "fontFamily": "var:preset|font-family|vazirmatn",
+      "fontSize": "var:preset|font-size|body",
+      "lineHeight": "1.85",
+      "fontWeight": "400"
+    },
+    "spacing": {
+      "blockGap": "var:preset|spacing|24",
+      "padding": {
+        "top": "0",
+        "right": "0",
+        "bottom": "0",
+        "left": "0"
+      }
+    },
+    "elements": {
+      "link": {
+        "color": { "text": "var:preset|color|forest-800" },
+        "typography": { "textDecoration": "underline" },
+        ":hover": { "color": { "text": "var:preset|color|forest-700" } },
+        ":focus": { "outline": { "width": "3px", "style": "solid", "color": "var:preset|color|forest-700" } }
+      },
+      "heading": {
+        "color": { "text": "var:preset|color|ink-950" },
+        "typography": { "fontWeight": "700", "lineHeight": "1.4" }
+      },
+      "h1": { "typography": { "fontSize": "var:preset|font-size|h1", "fontWeight": "800", "lineHeight": "1.35" } },
+      "h2": { "typography": { "fontSize": "var:preset|font-size|h2", "lineHeight": "1.4" } },
+      "h3": { "typography": { "fontSize": "var:preset|font-size|h3", "lineHeight": "1.45" } },
+      "h4": { "typography": { "fontSize": "var:preset|font-size|h4", "fontWeight": "600", "lineHeight": "1.5" } },
+      "button": {
+        "color": { "background": "var:preset|color|forest-800", "text": "var:preset|color|surface-0" },
+        "typography": { "fontWeight": "600", "fontSize": "var:preset|font-size|body" },
+        "border": { "radius": "12px" },
+        "spacing": { "padding": { "top": "12px", "bottom": "12px", "left": "24px", "right": "24px" } },
+        ":hover": { "color": { "background": "var:preset|color|forest-700" } },
+        ":focus": { "outline": { "width": "3px", "style": "solid", "color": "var:preset|color|forest-700" } }
+      }
+    },
+    "blocks": {
+      "core/paragraph": {
+        "typography": { "lineHeight": "1.85" }
+      },
+      "core/site-title": {
+        "typography": { "fontSize": "var:preset|font-size|h3", "fontWeight": "800", "textDecoration": "none" }
+      },
+      "core/navigation": {
+        "typography": { "fontWeight": "500" }
+      },
+      "core/query-title": {
+        "typography": { "fontWeight": "800" }
+      }
+    }
+  },
+  "templateParts": [
+    { "name": "header", "title": "Header", "area": "header" },
+    { "name": "footer", "title": "Footer", "area": "footer" }
+  ],
+  "customTemplates": [
+    { "name": "submit-listing", "title": "Submit Adoption Listing", "postTypes": ["page"] }
+  ]
+}

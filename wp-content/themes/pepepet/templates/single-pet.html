@@ -1,0 +1,51 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","anchor":"content","className":"pp-main pp-single-pet","layout":{"type":"default"}} -->
+<main id="content" class="wp-block-group pp-main pp-single-pet">
+	<!-- wp:group {"className":"pp-container","layout":{"type":"default"}} -->
+	<div class="wp-block-group pp-container">
+		<!-- wp:pepepet/breadcrumbs /-->
+
+		<!-- wp:group {"className":"pp-single-pet__layout","layout":{"type":"default"}} -->
+		<div class="wp-block-group pp-single-pet__layout">
+			<!-- wp:group {"className":"pp-single-pet__media","layout":{"type":"default"}} -->
+			<div class="wp-block-group pp-single-pet__media">
+				<!-- wp:pepepet/pet-gallery /-->
+			</div>
+			<!-- /wp:group -->
+
+			<!-- wp:group {"className":"pp-single-pet__info","layout":{"type":"default"}} -->
+			<div class="wp-block-group pp-single-pet__info">
+				<!-- wp:group {"className":"pp-single-pet__status-row","layout":{"type":"default"}} -->
+				<div class="wp-block-group pp-single-pet__status-row">
+					<!-- wp:pepepet/pet-status /-->
+				</div>
+				<!-- /wp:group -->
+				<!-- wp:post-title {"level":1,"className":"pp-single-pet__title"} /-->
+				<!-- wp:pepepet/pet-meta /-->
+				<!-- wp:pepepet/pet-enquiry /-->
+			</div>
+			<!-- /wp:group -->
+		</div>
+		<!-- /wp:group -->
+
+		<!-- wp:group {"className":"pp-single-pet__content","layout":{"type":"default"}} -->
+		<div class="wp-block-group pp-single-pet__content">
+			<!-- wp:heading {"level":2,"className":"pp-single-pet__story-title"} -->
+			<h2 class="wp-block-heading pp-single-pet__story-title">داستان و معرفی</h2>
+			<!-- /wp:heading -->
+			<!-- wp:post-content {"className":"pp-single-pet__story","layout":{"type":"default"}} /-->
+			<!-- wp:pepepet/pet-details /-->
+		</div>
+		<!-- /wp:group -->
+
+		<!-- wp:pattern {"slug":"pepepet/shop-hint"} /-->
+		<!-- wp:pattern {"slug":"pepepet/safety-note"} /-->
+
+		<!-- wp:pepepet/pet-related /-->
+	</div>
+	<!-- /wp:group -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

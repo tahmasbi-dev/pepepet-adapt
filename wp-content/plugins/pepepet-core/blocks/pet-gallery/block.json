@@ -1,0 +1,13 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "pepepet/pet-gallery",
+  "title": "PepePet: Pet gallery",
+  "category": "pepepet",
+  "icon": "format-gallery",
+  "description": "Accessible photo gallery for the current pet.",
+  "textdomain": "pepepet-core",
+  "supports": { "html": false, "reusable": false },
+  "editorScript": "pepepet-core-blocks-editor",
+  "render": "file:./render.php"
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "pepepet/submit-listing",
+  "title": "PepePet: Submit listing form",
+  "category": "pepepet",
+  "icon": "feedback",
+  "description": "Multi-step adoption listing form. Submissions go to pending review.",
+  "textdomain": "pepepet-core",
+  "supports": { "html": false, "reusable": false },
+  "editorScript": "pepepet-core-blocks-editor",
+  "render": "file:./render.php"
+}

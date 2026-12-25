@@ -1,0 +1,13 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "pepepet/pet-card",
+  "title": "PepePet: Pet card",
+  "category": "pepepet",
+  "icon": "heart",
+  "description": "Listing card for one pet. Place inside a Query Loop.",
+  "textdomain": "pepepet-core",
+  "supports": { "html": false, "reusable": false },
+  "editorScript": "pepepet-core-blocks-editor",
+  "render": "file:./render.php"
+}

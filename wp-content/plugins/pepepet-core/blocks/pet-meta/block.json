@@ -1,0 +1,13 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "pepepet/pet-meta",
+  "title": "PepePet: Pet metadata",
+  "category": "pepepet",
+  "icon": "info",
+  "description": "Type, city, age and sex for the current pet. Unknown values are omitted.",
+  "textdomain": "pepepet-core",
+  "supports": { "html": false, "reusable": false },
+  "editorScript": "pepepet-core-blocks-editor",
+  "render": "file:./render.php"
+}

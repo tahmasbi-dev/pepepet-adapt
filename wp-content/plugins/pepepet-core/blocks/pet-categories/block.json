@@ -1,0 +1,13 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "pepepet/pet-categories",
+  "title": "PepePet: Animal categories",
+  "category": "pepepet",
+  "icon": "grid-view",
+  "description": "Animal type tiles linked to the filtered archive.",
+  "textdomain": "pepepet-core",
+  "supports": { "html": false, "reusable": false },
+  "editorScript": "pepepet-core-blocks-editor",
+  "render": "file:./render.php"
+}
