@@ -4,6 +4,8 @@
 @import "./base.css";
 @import "./components.css";
 @import "./pages.css";
+@import "./home.css";
+@import "./pet.css";
 
 @source "../../templates";
 @source "../../parts";

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "pepepet/pet-about",
+  "title": "PepePet: Pet about",
+  "category": "pepepet",
+  "icon": "editor-paragraph",
+  "description": "About heading and the caretaker description for the current pet, with a neutral empty state.",
+  "textdomain": "pepepet-core",
+  "supports": {
+    "html": false,
+    "reusable": false
+  },
+  "editorScript": "pepepet-core-blocks-editor",
+  "render": "file:./render.php"
+}

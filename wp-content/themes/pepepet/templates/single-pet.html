@@ -2,49 +2,67 @@
 
 <!-- wp:group {"tagName":"main","anchor":"content","className":"pp-main pp-single-pet","layout":{"type":"default"}} -->
 <main id="content" class="wp-block-group pp-main pp-single-pet">
-	<!-- wp:group {"className":"pp-container","layout":{"type":"default"}} -->
-	<div class="wp-block-group pp-container">
+	<!-- wp:group {"className":"pp-container pp-single-pet__top","layout":{"type":"default"}} -->
+	<div class="wp-block-group pp-container pp-single-pet__top">
 		<!-- wp:pepepet/breadcrumbs /-->
 
-		<!-- wp:group {"className":"pp-single-pet__layout","layout":{"type":"default"}} -->
-		<div class="wp-block-group pp-single-pet__layout">
-			<!-- wp:group {"className":"pp-single-pet__media","layout":{"type":"default"}} -->
-			<div class="wp-block-group pp-single-pet__media">
+		<!-- wp:group {"className":"pp-pet-hero","layout":{"type":"default"}} -->
+		<div class="wp-block-group pp-pet-hero">
+			<!-- wp:group {"className":"pp-pet-hero__info","layout":{"type":"default"}} -->
+			<div class="wp-block-group pp-pet-hero__info">
+				<!-- wp:pepepet/pet-status /-->
+				<!-- wp:post-title {"level":1,"className":"pp-pet-hero__title"} /-->
+				<!-- wp:pepepet/pet-meta /-->
+			</div>
+			<!-- /wp:group -->
+
+			<!-- wp:group {"className":"pp-pet-hero__media","layout":{"type":"default"}} -->
+			<div class="wp-block-group pp-pet-hero__media">
 				<!-- wp:pepepet/pet-gallery /-->
 			</div>
 			<!-- /wp:group -->
 
-			<!-- wp:group {"className":"pp-single-pet__info","layout":{"type":"default"}} -->
-			<div class="wp-block-group pp-single-pet__info">
-				<!-- wp:group {"className":"pp-single-pet__status-row","layout":{"type":"default"}} -->
-				<div class="wp-block-group pp-single-pet__status-row">
-					<!-- wp:pepepet/pet-status /-->
-				</div>
-				<!-- /wp:group -->
-				<!-- wp:post-title {"level":1,"className":"pp-single-pet__title"} /-->
-				<!-- wp:pepepet/pet-meta /-->
+			<!-- wp:group {"className":"pp-pet-hero__action","layout":{"type":"default"}} -->
+			<div class="wp-block-group pp-pet-hero__action">
 				<!-- wp:pepepet/pet-enquiry /-->
 			</div>
 			<!-- /wp:group -->
 		</div>
 		<!-- /wp:group -->
+	</div>
+	<!-- /wp:group -->
 
-		<!-- wp:group {"className":"pp-single-pet__content","layout":{"type":"default"}} -->
-		<div class="wp-block-group pp-single-pet__content">
-			<!-- wp:heading {"level":2,"className":"pp-single-pet__story-title"} -->
-			<h2 class="wp-block-heading pp-single-pet__story-title">داستان و معرفی</h2>
-			<!-- /wp:heading -->
-			<!-- wp:post-content {"className":"pp-single-pet__story","layout":{"type":"default"}} /-->
-			<!-- wp:pepepet/pet-details /-->
+	<!-- wp:group {"className":"pp-container pp-pet-story","layout":{"type":"default"}} -->
+	<div class="wp-block-group pp-container pp-pet-story">
+		<!-- wp:pepepet/pet-about /-->
+		<!-- wp:pepepet/pet-details /-->
+	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:group {"className":"pp-pet-band","layout":{"type":"default"}} -->
+	<div class="wp-block-group pp-pet-band">
+		<!-- wp:group {"className":"pp-container pp-pet-band__inner","layout":{"type":"default"}} -->
+		<div class="wp-block-group pp-container pp-pet-band__inner">
+			<!-- wp:pepepet/pet-facts /-->
+			<!-- wp:pepepet/pet-health /-->
 		</div>
 		<!-- /wp:group -->
+	</div>
+	<!-- /wp:group -->
 
-		<!-- wp:pattern {"slug":"pepepet/shop-hint"} /-->
+	<!-- wp:group {"className":"pp-container pp-pet-guide","layout":{"type":"default"}} -->
+	<div class="wp-block-group pp-container pp-pet-guide">
 		<!-- wp:pattern {"slug":"pepepet/safety-note"} /-->
+	</div>
+	<!-- /wp:group -->
 
+	<!-- wp:group {"className":"pp-container pp-pet-related-wrap","layout":{"type":"default"}} -->
+	<div class="wp-block-group pp-container pp-pet-related-wrap">
 		<!-- wp:pepepet/pet-related /-->
 	</div>
 	<!-- /wp:group -->
+
+	<!-- wp:pepepet/pet-sticky-cta /-->
 </main>
 <!-- /wp:group -->
 

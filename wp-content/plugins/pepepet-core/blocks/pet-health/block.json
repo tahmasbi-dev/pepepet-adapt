@@ -1,0 +1,16 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "pepepet/pet-health",
+  "title": "PepePet: Pet health and care",
+  "category": "pepepet",
+  "icon": "heart",
+  "description": "Caretaker-reported health fields and care needs. Missing values are shown as unknown.",
+  "textdomain": "pepepet-core",
+  "supports": {
+    "html": false,
+    "reusable": false
+  },
+  "editorScript": "pepepet-core-blocks-editor",
+  "render": "file:./render.php"
+}

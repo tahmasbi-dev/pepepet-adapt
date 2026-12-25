@@ -1,0 +1,16 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "pepepet/pet-sticky-cta",
+  "title": "PepePet: Pet sticky CTA",
+  "category": "pepepet",
+  "icon": "smartphone",
+  "description": "Mobile sticky adoption CTA that jumps to the enquiry panel. Hidden when the listing is not available.",
+  "textdomain": "pepepet-core",
+  "supports": {
+    "html": false,
+    "reusable": false
+  },
+  "editorScript": "pepepet-core-blocks-editor",
+  "render": "file:./render.php"
+}

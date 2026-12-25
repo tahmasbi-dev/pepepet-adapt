@@ -1,0 +1,16 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "pepepet/pet-facts",
+  "title": "PepePet: Pet facts",
+  "category": "pepepet",
+  "icon": "editor-ul",
+  "description": "Specifications grid for the current pet. Only attributes that exist are shown.",
+  "textdomain": "pepepet-core",
+  "supports": {
+    "html": false,
+    "reusable": false
+  },
+  "editorScript": "pepepet-core-blocks-editor",
+  "render": "file:./render.php"
+}

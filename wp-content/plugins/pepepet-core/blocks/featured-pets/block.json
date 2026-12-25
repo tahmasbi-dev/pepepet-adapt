@@ -1,0 +1,13 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "pepepet/featured-pets",
+  "title": "PepePet: Featured pets",
+  "category": "pepepet",
+  "icon": "star-filled",
+  "description": "One featured pet plus up to four supporting cards from the latest published listings.",
+  "textdomain": "pepepet-core",
+  "supports": { "html": false, "reusable": false },
+  "editorScript": "pepepet-core-blocks-editor",
+  "render": "file:./render.php"
+}

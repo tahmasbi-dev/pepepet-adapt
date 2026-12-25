@@ -30,6 +30,7 @@ require_once PEPEPET_CORE_DIR . 'includes/meta.php';
 require_once PEPEPET_CORE_DIR . 'includes/seed.php';
 require_once PEPEPET_CORE_DIR . 'includes/query.php';
 require_once PEPEPET_CORE_DIR . 'includes/render.php';
+require_once PEPEPET_CORE_DIR . 'includes/home.php';
 require_once PEPEPET_CORE_DIR . 'includes/enquiry.php';
 require_once PEPEPET_CORE_DIR . 'includes/submission.php';
 require_once PEPEPET_CORE_DIR . 'includes/admin.php';

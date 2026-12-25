@@ -168,6 +168,9 @@ add_action( 'admin_post_nopriv_pepepet_enquiry', 'pepepet_core_handle_enquiry' )
 /**
  * Enquiry panel markup for a single pet.
  *
+ * Compact intro with a disclosure button that reveals the existing form.
+ * The form posts to the same admin-post handler with the same fields and security checks.
+ *
  * @param int $post_id Pet ID.
  * @return string
  */
@@ -178,12 +181,12 @@ function pepepet_core_enquiry_html( $post_id ) {
 	}
 	$uid = wp_unique_id( 'pp-enq-' );
 
-	$out = '<section class="pp-enquiry" id="pet-enquiry" aria-labelledby="' . esc_attr( $uid . '-title' ) . '">';
-
 	// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Display-only status flags after redirect.
 	$state  = isset( $_GET['pepepet_enquiry'] ) ? sanitize_key( wp_unslash( $_GET['pepepet_enquiry'] ) ) : '';
 	$reason = isset( $_GET['pepepet_reason'] ) ? sanitize_key( wp_unslash( $_GET['pepepet_reason'] ) ) : '';
 	// phpcs:enable WordPress.Security.NonceVerification.Recommended
+
+	$out = '<section class="pp-enquiry' . ( 'publish' === $post->post_status ? '' : ' pp-enquiry--closed' ) . '" id="pet-enquiry" aria-labelledby="' . esc_attr( $uid . '-title' ) . '">';
 
 	if ( 'success' === $state ) {
 		$out .= '<div class="pp-alert pp-alert--success" role="status">' . pepepet_core_icon( 'check' ) . '<p>درخواست شما ثبت شد. واگذارکننده به‌زودی با شما تماس می‌گیرد.</p></div>';
@@ -199,15 +202,20 @@ function pepepet_core_enquiry_html( $post_id ) {
 			'server'      => 'ثبت درخواست ممکن نشد. لطفاً دوباره تلاش کنید.',
 		);
 		$text     = isset( $messages[ $reason ] ) ? $messages[ $reason ] : $messages['server'];
-		$out     .= '<div class="pp-alert pp-alert--danger" role="alert" tabindex="-1" autofocus>' . pepepet_core_icon( 'triangle-alert' ) . '<p>' . esc_html( $text ) . '</p></div>';
+		$out     .= '<div class="pp-alert pp-alert--danger" role="alert" tabindex="-1">' . pepepet_core_icon( 'triangle-alert' ) . '<p>' . esc_html( $text ) . '</p></div>';
 	}
 
+	$caretaker_name = trim( (string) pepepet_core_get_meta( $post_id, 'caretaker_name', '' ) );
+
+	$out .= '<div class="pp-enquiry__intro">';
 	$out .= '<div class="pp-enquiry__head">';
 	$out .= '<h2 class="pp-enquiry__title" id="' . esc_attr( $uid . '-title' ) . '">' . pepepet_core_icon( 'message-circle' ) . '<span>درخواست سرپرستی</span></h2>';
-	$caretaker_name = (string) pepepet_core_get_meta( $post_id, 'caretaker_name', '' );
 	if ( '' !== $caretaker_name ) {
 		$out .= '<p class="pp-enquiry__caretaker">واگذارکننده: <strong>' . esc_html( $caretaker_name ) . '</strong></p>';
 	}
+	$out .= '</div>';
+	$out .= '<p class="pp-enquiry__lead">برای آشنایی بیشتر و درخواست سرپرستی با واگذارکننده در ارتباط باشید.</p>';
+	$out .= '<p class="pp-enquiry__privacy">' . pepepet_core_icon( 'shield-check' ) . '<span>شماره تماس شما فقط در اختیار واگذارکننده قرار می‌گیرد و در سایت نمایش داده نمی‌شود.</span></p>';
 	$out .= '</div>';
 
 	if ( 'publish' !== $post->post_status ) {
@@ -215,8 +223,6 @@ function pepepet_core_enquiry_html( $post_id ) {
 		$out .= '</section>';
 		return $out;
 	}
-
-	$out .= '<p class="pp-enquiry__privacy">' . pepepet_core_icon( 'shield-check' ) . '<span>شماره تماس شما فقط در اختیار واگذارکننده قرار می‌گیرد و در سایت نمایش داده نمی‌شود.</span></p>';
 
 	$old = array(
 		'name'    => '',
@@ -233,11 +239,22 @@ function pepepet_core_enquiry_html( $post_id ) {
 		}
 	}
 
-	$current_name = is_user_logged_in() ? (string) wp_get_current_user()->display_name : '';
+	// Prefill only with a real public display name. A display name identical to the login name is never shown.
+	$current_name = '';
+	if ( is_user_logged_in() ) {
+		$user    = wp_get_current_user();
+		$display = trim( (string) $user->display_name );
+		$login   = (string) $user->user_login;
+		if ( '' !== $display && 0 !== strcasecmp( $display, $login ) ) {
+			$current_name = $display;
+		}
+	}
 	if ( '' !== $old['name'] ) {
 		$current_name = $old['name'];
 	}
 
+	$out .= '<details class="pp-enquiry__disclosure" id="' . esc_attr( $uid . '-form' ) . '"' . ( 'error' === $state ? ' open' : '' ) . '>';
+	$out .= '<summary class="pp-btn pp-btn--primary pp-enquiry__toggle"><span>درخواست سرپرستی</span>' . pepepet_core_icon( 'chevron-down' ) . '</summary>';
 	$out .= '<form class="pp-form pp-enquiry__form" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 	$out .= '<input type="hidden" name="action" value="pepepet_enquiry">';
 	$out .= '<input type="hidden" name="pepepet_pet_id" value="' . esc_attr( (string) $post_id ) . '">';
@@ -251,6 +268,7 @@ function pepepet_core_enquiry_html( $post_id ) {
 	$out .= '<label class="pp-check"><input type="checkbox" name="pepepet_enq_consent" value="1"' . checked( $old['consent'], true, false ) . ' required><span>موافقم اطلاعات تماس من با واگذارکننده به اشتراک گذاشته شود.</span></label>';
 	$out .= '<button class="pp-btn pp-btn--primary pp-btn--block" type="submit">' . pepepet_core_icon( 'send' ) . '<span>ارسال درخواست سرپرستی</span></button>';
 	$out .= '</form>';
+	$out .= '</details>';
 	$out .= '</section>';
 
 	return $out;

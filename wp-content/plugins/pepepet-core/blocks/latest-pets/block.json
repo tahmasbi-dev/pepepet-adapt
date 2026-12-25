@@ -1,0 +1,13 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "pepepet/latest-pets",
+  "title": "PepePet: Latest pets",
+  "category": "pepepet",
+  "icon": "list-view",
+  "description": "Recent published listings, excluding pets already shown in the featured section where others exist.",
+  "textdomain": "pepepet-core",
+  "supports": { "html": false, "reusable": false },
+  "editorScript": "pepepet-core-blocks-editor",
+  "render": "file:./render.php"
+}

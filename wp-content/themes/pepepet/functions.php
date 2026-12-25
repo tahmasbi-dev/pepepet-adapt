@@ -63,6 +63,7 @@ function pepepet_enqueue_assets() {
 		'navigation'  => array( 'assets/js/navigation.js', array() ),
 		'filters'     => array( 'assets/js/filters.js', array() ),
 		'gallery'     => array( 'assets/js/gallery.js', array() ),
+		'pet-profile' => array( 'assets/js/pet-profile.js', array() ),
 		'form-steps'  => array( 'assets/js/form-steps.js', array() ),
 	);
 
