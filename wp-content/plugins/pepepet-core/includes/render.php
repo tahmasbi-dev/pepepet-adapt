@@ -386,13 +386,13 @@ function pepepet_core_sort_form( $filters, $uid = 'pp-sort' ) {
 			$out .= '<input type="hidden" name="' . esc_attr( $key ) . '" value="' . esc_attr( $filters[ $key ] ) . '">';
 		}
 	}
-	$out .= '<label class="pp-label" for="' . esc_attr( $uid ) . '">مرتب‌سازی</label>';
+	/**$out .= '<label class="pp-label" for="' . esc_attr( $uid ) . '">مرتب‌سازی</label>';
 	$out .= '<select class="pp-select pp-select--compact" id="' . esc_attr( $uid ) . '" name="sort">';
 	$out .= '<option value="newest"' . selected( $filters['sort'], 'newest', false ) . '>تازه‌ترین</option>';
 	$out .= '<option value="updated"' . selected( $filters['sort'], 'updated', false ) . '>آخرین به‌روزرسانی</option>';
 	$out .= '</select>';
 	$out .= '<button class="pp-btn pp-btn--secondary pp-sort__submit" type="submit">اعمال</button>';
-	$out .= '</form>';
+	$out .= '</form>';*/
 	return $out;
 }
 
