@@ -956,6 +956,126 @@ body.pp-no-scroll {
   }
 }
 
+/* 1. Back to sticky, full-width header (undo the pill) */
+.pp-header {
+  position: sticky;
+  inset-block-start: 0;
+  inset-inline: auto;
+  margin: 0;
+  width: auto;
+  border-radius: 0;
+  box-shadow: inset 0 -1px #ffffff14;
+}
+
+.admin-bar .pp-header {
+  inset-block-start: 32px;
+}
+
+/* 2. Transparent on the home page only */
+body.home .pp-header {
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Override the existing @supports glass rule for home */
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  body.home .pp-header {
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* ============================================================
+   1. Header items: perfectly centered vertically
+      (kills WP's 24px block-gap on the inner flex children)
+   ============================================================ */
+.pp-header,
+.pp-header__inner {
+  --wp--style--block-gap: 0;
+}
+
+.pp-header__inner {
+  align-items: center;
+}
+
+.pp-header__inner>*+*,
+.pp-header__inner.is-layout-flow>*+*,
+.pp-header>.pp-header__inner {
+  margin-block-start: 0 !important;
+}
+
+/* ============================================================
+   2. Hero: fills the viewport from top to bottom,
+      header floats transparently over it
+   ============================================================ */
+body.home .pp-hero {
+  min-block-size: 100vh;
+  /* fallback */
+  min-block-size: 100dvh;
+  /* exact visible viewport */
+  margin-block-start: -60px;
+  /* mobile header height */
+}
+
+@media (min-width: 1024px) {
+  body.home .pp-hero {
+    margin-block-start: calc(-1 * var(--header-height));
+    /* -76px */
+  }
+}
+
+/* Admin bar shifts the page down by 32px (46px mobile) */
+body.admin-bar.home .pp-hero {
+  min-block-size: calc(100dvh - 32px);
+}
+
+@media (max-width: 782px) {
+  body.admin-bar.home .pp-hero {
+    min-block-size: calc(100dvh - 46px);
+  }
+}
+
+/* Keep hero content clear of the transparent header */
+body.home .pp-hero__inner {
+  padding-block-start: max(84px, clamp(64px, 8vw, 108px));
+}
+
+@media (min-width: 1024px) {
+  body.home .pp-hero__inner {
+    padding-block-start: max(100px, clamp(64px, 8vw, 108px));
+  }
+}
+
+/* 3. Pull the hero up under the header on the home page */
+body.home .pp-hero {
+  margin-block-start: -60px;
+}
+
+/* mobile header */
+@media (min-width: 1024px) {
+  body.home .pp-hero {
+    margin-block-start: calc(-1 * var(--header-height));
+  }
+
+  /* -76px */
+}
+
+/* 4. Push hero content down so it clears the header */
+body.home .pp-hero__inner {
+  padding-block-start: max(84px, clamp(64px, 8vw, 108px));
+  /* mobile: 60px header + 24px */
+}
+
+@media (min-width: 1024px) {
+  body.home .pp-hero__inner {
+    padding-block-start: max(100px, clamp(64px, 8vw, 108px));
+    /* desktop: 76px header + 24px */
+  }
+}
+
 .pp-footer {
   background: var(--color-forest-900);
   color: var(--color-mint-100);
@@ -5839,5 +5959,146 @@ body.admin-bar .pp-hero {
 @media (min-width: 1024px) {
   body.admin-bar .pp-hero {
     min-block-size: calc(100dvh - 76px - 32px) !important;
+  }
+}
+
+/* ============================================================
+   1. Header: fixed full-width, transparent on home only
+   ============================================================ */
+.pp-header {
+  position: fixed !important;
+  inset-block-start: 0 !important;
+  inset-inline: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  z-index: 60;
+}
+
+.admin-bar .pp-header {
+  inset-block-start: 32px !important;
+}
+
+@media (max-width: 782px) {
+  .admin-bar .pp-header {
+    inset-block-start: 46px !important;
+  }
+}
+
+/* Transparent over hero on home */
+body.home .pp-header {
+  background: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Center header items vertically */
+.pp-header,
+.pp-header__inner {
+  --wp--style--block-gap: 0;
+}
+
+.pp-header__inner {
+  align-items: center;
+}
+
+.pp-header__inner>*+* {
+  margin-block-start: 0 !important;
+}
+
+/* ============================================================
+   2. Hero: starts at y=0 and reaches bottom of viewport
+   ============================================================ */
+.wp-site-blocks,
+.wp-block-template-part,
+.pp-home,
+.pp-main {
+  margin-block-start: 0 !important;
+}
+
+body.home .pp-main {
+  padding-block-start: 0 !important;
+}
+
+body.home .pp-hero {
+  margin-block-start: 0 !important;
+  /* no negative offset now */
+  margin-top: 0 !important;
+  min-height: 100vh !important;
+  min-height: 100dvh !important;
+}
+
+/* With admin bar visible, viewport is already shifted 32/46px down */
+body.admin-bar.home .pp-hero {
+  min-height: calc(100vh - 32px) !important;
+  min-height: calc(100dvh - 32px) !important;
+}
+
+@media (max-width: 782px) {
+  body.admin-bar.home .pp-hero {
+    min-height: calc(100dvh - 46px) !important;
+  }
+}
+
+/* ============================================================
+   3. Non-home pages: pad main so fixed header doesn't cover content
+   ============================================================ */
+.pp-main {
+  padding-block-start: calc(var(--header-height) + 24px);
+  /* 100px desktop */
+}
+
+@media (max-width: 1023px) {
+  .pp-main {
+    padding-block-start: 84px;
+    /* 60px mobile header + 24px */
+  }
+}
+
+body.admin-bar .pp-main {
+  padding-block-start: calc(var(--header-height) + 24px + 32px);
+}
+
+@media (max-width: 782px) {
+  body.admin-bar .pp-main {
+    padding-block-start: calc(60px + 24px + 46px);
+  }
+}
+
+/* Home overrides the padding above */
+body.home .pp-main {
+  padding-block-start: 0 !important;
+}
+
+/* ============================================================
+   Scroll-aware header background (home page only)
+   ============================================================ */
+
+/* Smooth the transition both ways on the home page */
+body.home .pp-header {
+  transition:
+    background-color .25s ease-out,
+    box-shadow .25s ease-out,
+    -webkit-backdrop-filter .25s ease-out,
+    backdrop-filter .25s ease-out;
+}
+
+/* Scrolled: glassy forest background so items stay readable */
+body.home .pp-header.is-scrolled {
+  background: rgb(18 59 52 / .92) !important;
+  /* forest-900 @ 92% */
+  box-shadow:
+    inset 0 -1px #ffffff14,
+    0 6px 24px rgb(6 24 20 / .22) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(140%) !important;
+  backdrop-filter: blur(14px) saturate(140%) !important;
+}
+
+/* Fallback when backdrop-filter isn't supported */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  body.home .pp-header.is-scrolled {
+    background: var(--color-forest-900) !important;
   }
 }

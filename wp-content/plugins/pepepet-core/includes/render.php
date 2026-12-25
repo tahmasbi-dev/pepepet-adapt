@@ -271,16 +271,13 @@ function pepepet_core_search_form() {
 
 	$out  = '<form class="pp-search-panel" role="search" method="get" action="' . esc_url( $archive ) . '" aria-label="جست‌وجوی آگهی‌های واگذاری">';
 	$out .= '<div class="pp-field pp-field--grow">';
-	$out .= '<label class="pp-label" for="' . esc_attr( $uid . '-q' ) . '">جست‌وجو</label>';
 	$out .= '<div class="pp-input-with-icon">' . pepepet_core_icon( 'search' ) . '<input class="pp-input" type="search" id="' . esc_attr( $uid . '-q' ) . '" name="q" value="' . esc_attr( $filters['q'] ) . '" placeholder="نام، نژاد یا کلمه‌ی کلیدی"></div>';
 	$out .= '</div>';
 	$out .= '<div class="pp-field pp-field--filter pp-field--type">';
-	$out .= '<label class="pp-label" for="' . esc_attr( $uid . '-type' ) . '">نوع حیوان</label>';
 	$out .= '<span class="pp-filter-trigger" aria-hidden="true">' . pepepet_core_icon( 'paw-print' ) . '</span>';
 	$out .= '<select class="pp-select" id="' . esc_attr( $uid . '-type' ) . '" name="pet_type">' . pepepet_core_type_options( $filters['pet_type'] ) . '</select>';
 	$out .= '</div>';
 	$out .= '<div class="pp-field pp-field--filter pp-field--loc">';
-	$out .= '<label class="pp-label" for="' . esc_attr( $uid . '-loc' ) . '">استان و شهر</label>';
 	$out .= '<span class="pp-filter-trigger" aria-hidden="true">' . pepepet_core_icon( 'map-pin' ) . '</span>';
 	$out .= '<select class="pp-select" id="' . esc_attr( $uid . '-loc' ) . '" name="pet_location">' . pepepet_core_location_options( $filters['pet_location'] ) . '</select>';
 	$out .= '</div>';

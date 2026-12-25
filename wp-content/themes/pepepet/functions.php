@@ -144,3 +144,32 @@ function pepepet_excerpt_more() {
 	return '…';
 }
 add_filter( 'excerpt_more', 'pepepet_excerpt_more' );
+
+add_action('wp_footer', function () {
+    if (!is_front_page()) return;
+    ?>
+    <script>
+    (function () {
+      var header = document.querySelector('.pp-header');
+      if (!header) return;
+
+      var threshold = 8;   // px scrolled before the bg appears
+      var ticking = false;
+
+      function update() {
+        header.classList.toggle('is-scrolled', window.scrollY > threshold);
+        ticking = false;
+      }
+
+      window.addEventListener('scroll', function () {
+        if (!ticking) {
+          window.requestAnimationFrame(update);
+          ticking = true;
+        }
+      }, { passive: true });
+
+      update();   // in case the page loads already scrolled (anchor / refresh)
+    })();
+    </script>
+    <?php
+});
