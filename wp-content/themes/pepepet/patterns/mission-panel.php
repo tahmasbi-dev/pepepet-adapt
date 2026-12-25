@@ -17,10 +17,10 @@
 			<h2 class="wp-block-heading pp-home-mission__title">سرپرستی، یعنی <span>انتخاب آگاهانه</span> و مهربانانه</h2>
 			<!-- /wp:heading -->
 			<!-- wp:paragraph {"className":"pp-home-mission__lead"} -->
-			<p class="pp-home-mission__lead">اینجا جای خرید حیوان نیست؛ جایی است که حیوانات خانگیِ آماده‌ی واگذاری دیده می‌شوند و سرپرست‌ها با اطلاعات روشن تصمیم می‌گیرند.</p>
+			<p class="pp-home-mission__lead">اینجا جای خرید پت نیست؛ جایی است که حیوانات خانگیِ آماده‌ی واگذاری دیده می‌شوند و سرپرست‌ها با اطلاعات روشن تصمیم می‌گیرند.</p>
 			<!-- /wp:paragraph -->
 			<!-- wp:paragraph {"className":"pp-home-mission__text"} -->
-			<p class="pp-home-mission__text">اگر سرپرست حیوانی هستی که دیگر نمی‌توانی از او مراقبت کنی، آگهی واگذاری ثبت کن تا فرد مناسبی او را بشناسد.</p>
+			<p class="pp-home-mission__text">اگر سرپرست کوچولویی هستی که دیگه نمی‌تونی ازش مراقبت کنی، آگهی واگذاری ثبت کن تا فرد مناسبی اون رو پیدا کنه.</p>
 			<!-- /wp:paragraph -->
 			<!-- wp:buttons -->
 			<div class="wp-block-buttons">

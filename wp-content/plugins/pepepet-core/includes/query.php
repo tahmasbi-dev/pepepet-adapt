@@ -238,7 +238,7 @@ function pepepet_core_active_filter_chips() {
 		$term = get_term_by( 'slug', $filters['pet_type'], 'pet_type' );
 		if ( $term ) {
 			$chips[] = array(
-				'label'  => 'نوع حیوان: ' . $term->name,
+				'label'  => 'نوع پت: ' . $term->name,
 				'remove' => pepepet_core_archive_url( array( 'pet_type' => '' ) ),
 			);
 		}

@@ -18,9 +18,6 @@
 				<!-- wp:heading {"level":2,"className":"pp-home-title"} -->
 				<h2 class="wp-block-heading pp-home-title">راهنمای نگهداری و سرپرستی</h2>
 				<!-- /wp:heading -->
-				<!-- wp:paragraph {"className":"pp-home-sub"} -->
-				<p class="pp-home-sub">آموزش، رفتارشناسی و نکات مراقبت از حیوانات خانگی.</p>
-				<!-- /wp:paragraph -->
 			</div>
 			<!-- /wp:group -->
 			<!-- wp:html -->

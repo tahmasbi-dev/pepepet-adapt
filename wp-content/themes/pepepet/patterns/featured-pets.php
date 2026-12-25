@@ -16,11 +16,8 @@
 			<!-- wp:group {"className":"pp-home-head__copy","layout":{"type":"default"}} -->
 			<div class="wp-block-group pp-home-head__copy">
 				<!-- wp:heading {"level":2,"className":"pp-home-title"} -->
-				<h2 class="wp-block-heading pp-home-title">حیوانات آماده‌ی واگذاری</h2>
+				<h2 class="wp-block-heading pp-home-title">آماده‌ی واگذاری</h2>
 				<!-- /wp:heading -->
-				<!-- wp:paragraph {"className":"pp-home-sub"} -->
-				<p class="pp-home-sub">چند چهره‌ی دوست‌داشتنی که این روزها منتظر یک خانه‌ی تازه‌اند.</p>
-				<!-- /wp:paragraph -->
 			</div>
 			<!-- /wp:group -->
 			<!-- wp:html -->

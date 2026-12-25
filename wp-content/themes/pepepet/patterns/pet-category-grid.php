@@ -16,7 +16,7 @@
 			<!-- wp:group {"className":"pp-home-head__copy","layout":{"type":"default"}} -->
 			<div class="wp-block-group pp-home-head__copy">
 				<!-- wp:heading {"level":2,"className":"pp-home-title"} -->
-				<h2 class="wp-block-heading pp-home-title">بر اساس نوع حیوان بگرد</h2>
+				<h2 class="wp-block-heading pp-home-title">بر اساس نوع پت بگرد</h2>
 				<!-- /wp:heading -->
 				<!-- wp:paragraph {"className":"pp-home-sub"} -->
 				<p class="pp-home-sub">یک گروه را انتخاب کن تا آگهی‌های همان نوع را ببینی.</p>

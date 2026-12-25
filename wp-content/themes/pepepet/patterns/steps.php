@@ -36,7 +36,7 @@
 				<h3 class="wp-block-heading pp-home-step__title">آگهی‌ها را ببینید</h3>
 				<!-- /wp:heading -->
 				<!-- wp:paragraph {"className":"pp-home-step__text"} -->
-				<p class="pp-home-step__text">بر اساس نوع حیوان، شهر، سن و جنسیت جست‌وجو کنید و آگهی‌ها را با دقت مقایسه کنید.</p>
+				<p class="pp-home-step__text">بر اساس نوع پت، شهر، سن و جنسیت جست‌وجو کنید و آگهی‌ها را با دقت مقایسه کنید.</p>
 				<!-- /wp:paragraph -->
 			</div>
 			<!-- /wp:group -->

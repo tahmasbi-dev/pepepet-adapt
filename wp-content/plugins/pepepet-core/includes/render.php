@@ -180,7 +180,7 @@ function pepepet_core_pet_card( $post = null, $variant = 'default' ) {
 	if ( '' !== $descriptor ) {
 		$out .= '<p class="pp-pet-card__descriptor">' . esc_html( $descriptor ) . '</p>';
 	}
-	$out .= pepepet_core_meta_row( $id, 'pp-pet-card__meta', array( 'نوع حیوان' ) );
+	$out .= pepepet_core_meta_row( $id, 'pp-pet-card__meta', array( 'نوع پت' ) );
 	if ( 'feature' === $variant ) {
 		$out .= '<a class="pp-btn pp-btn--primary pp-pet-card__cta" href="' . esc_url( $url ) . '">مشاهده شرایط سرپرستی' . pepepet_core_icon( 'arrow-left' ) . '</a>';
 	} else {
@@ -341,7 +341,7 @@ function pepepet_core_filters_form( $filters, $uid = 'pp-filters' ) {
 
 	$out  = '<form class="pp-filter-form" method="get" action="' . esc_url( $archive ) . '">';
 	$out .= '<div class="pp-field"><label class="pp-label" for="' . esc_attr( $uid . '-keyword' ) . '">جست‌وجو</label><input class="pp-input" type="search" id="' . esc_attr( $uid . '-keyword' ) . '" name="q" value="' . esc_attr( $filters['q'] ) . '" placeholder="نام یا نژاد حیوان"></div>';
-	$out .= '<div class="pp-field"><label class="pp-label" for="' . esc_attr( $uid . '-type' ) . '">نوع حیوان</label><select class="pp-select" id="' . esc_attr( $uid . '-type' ) . '" name="pet_type">' . pepepet_core_type_options( $filters['pet_type'] ) . '</select></div>';
+	$out .= '<div class="pp-field"><label class="pp-label" for="' . esc_attr( $uid . '-type' ) . '">نوع پت</label><select class="pp-select" id="' . esc_attr( $uid . '-type' ) . '" name="pet_type">' . pepepet_core_type_options( $filters['pet_type'] ) . '</select></div>';
 
 	$sex_labels = pepepet_core_sex_labels();
 	$out       .= '<div class="pp-field"><label class="pp-label" for="' . esc_attr( $uid . '-location' ) . '">استان و شهر</label><select class="pp-select" id="' . esc_attr( $uid . '-location' ) . '" name="pet_location">' . pepepet_core_location_options( $filters['pet_location'] ) . '</select></div>';
@@ -602,7 +602,7 @@ function pepepet_core_profile_meta_html( $post_id ) {
 		array_filter(
 			$items,
 			static function ( $item ) {
-				return 'نوع حیوان' !== $item['label'];
+				return 'نوع پت' !== $item['label'];
 			}
 		)
 	);
@@ -764,7 +764,7 @@ function pepepet_core_pet_facts_html( $post_id ) {
 	$type  = pepepet_core_pet_type_term( $post_id );
 	$breed = trim( (string) pepepet_core_get_meta( $post_id, 'breed', '' ) );
 	if ( $type ) {
-		$rows[] = array( 'نوع حیوان', $type->name );
+		$rows[] = array( 'نوع پت', $type->name );
 	}
 	if ( '' !== $breed ) {
 		$rows[] = array( 'نژاد', $breed );
@@ -1070,7 +1070,7 @@ function pepepet_core_related_html( $post_id ) {
 	$archive = $archive ? $archive : home_url( '/pets/' );
 
 	$out  = '<section class="pp-related pp-pet-related" aria-labelledby="pp-related-title">';
-	$out .= '<div class="pp-section-head"><h2 class="pp-section-head__title" id="pp-related-title">حیوانات دیگری که منتظر خانه هستند</h2><a class="pp-link-more" href="' . esc_url( $archive ) . '"><span>مشاهده همه آگهی‌ها</span>' . pepepet_core_icon( 'arrow-left' ) . '</a></div>';
+	$out .= '<div class="pp-section-head"><h2 class="pp-section-head__title" id="pp-related-title">پت های دیگری که منتظر خانه هستند</h2><a class="pp-link-more" href="' . esc_url( $archive ) . '"><span>مشاهده همه آگهی‌ها</span>' . pepepet_core_icon( 'arrow-left' ) . '</a></div>';
 	$out .= '<div class="pp-pet-grid pp-pet-related__grid">';
 	foreach ( $ids as $related_id ) {
 		$out .= pepepet_core_pet_card( $related_id, 'latest' );

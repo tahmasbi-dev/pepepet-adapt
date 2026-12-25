@@ -17,7 +17,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:list {"ordered":true} -->
-<ol class="wp-block-list"><!-- wp:list-item --><li><strong>جست‌وجو و مقایسه:</strong> آگهی‌ها را بر اساس نوع حیوان، شهر، سن و جنسیت ببینید.</li><!-- /wp:list-item --><!-- wp:list-item --><li><strong>ارسال درخواست سرپرستی:</strong> از صفحه‌ی آگهی، فرم درخواست را پر کنید. شماره تماس شما عمومی نمی‌شود.</li><!-- /wp:list-item --><!-- wp:list-item --><li><strong>گفت‌وگو و آشنایی:</strong> درباره‌ی خوی حیوان، نیازهای مراقبتی و تجربه‌ی شما از نگهداری صحبت کنید.</li><!-- /wp:list-item --><!-- wp:list-item --><li><strong>توافق برای سرپرستی:</strong> در صورت تناسب شرایط، مسئولیت مراقبت از حیوان را بپذیرید.</li><!-- /wp:list-item --></ol>
+<ol class="wp-block-list"><!-- wp:list-item --><li><strong>جست‌وجو و مقایسه:</strong> آگهی‌ها را بر اساس نوع پت، شهر، سن و جنسیت ببینید.</li><!-- /wp:list-item --><!-- wp:list-item --><li><strong>ارسال درخواست سرپرستی:</strong> از صفحه‌ی آگهی، فرم درخواست را پر کنید. شماره تماس شما عمومی نمی‌شود.</li><!-- /wp:list-item --><!-- wp:list-item --><li><strong>گفت‌وگو و آشنایی:</strong> درباره‌ی خوی حیوان، نیازهای مراقبتی و تجربه‌ی شما از نگهداری صحبت کنید.</li><!-- /wp:list-item --><!-- wp:list-item --><li><strong>توافق برای سرپرستی:</strong> در صورت تناسب شرایط، مسئولیت مراقبت از حیوان را بپذیرید.</li><!-- /wp:list-item --></ol>
 <!-- /wp:list -->
 
 <!-- wp:heading {"level":2} -->

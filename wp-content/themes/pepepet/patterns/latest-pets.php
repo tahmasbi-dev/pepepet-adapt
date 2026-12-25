@@ -18,9 +18,6 @@
 				<!-- wp:heading {"level":2,"className":"pp-home-title"} -->
 				<h2 class="wp-block-heading pp-home-title">تازه‌ترین آگهی‌های واگذاری</h2>
 				<!-- /wp:heading -->
-				<!-- wp:paragraph {"className":"pp-home-sub"} -->
-				<p class="pp-home-sub">حیواناتی که اخیراً برای سرپرستی ثبت شده‌اند.</p>
-				<!-- /wp:paragraph -->
 			</div>
 			<!-- /wp:group -->
 			<!-- wp:html -->

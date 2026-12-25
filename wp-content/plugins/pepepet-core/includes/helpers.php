@@ -436,7 +436,7 @@ function pepepet_core_pet_meta_items( $post_id ) {
 	if ( $type ) {
 		$items[] = array(
 			'icon'  => pepepet_core_type_icon( $type->slug ),
-			'label' => 'نوع حیوان',
+			'label' => 'نوع پت',
 			'text'  => $type->name,
 		);
 	}

@@ -3547,6 +3547,136 @@ body.home .pp-hero__inner {
   padding-block-start: clamp(28px, 4vw, 44px)
 }
 
+/* ============================================================
+   Category tiles → pills (icon + label + count in one row)
+   ============================================================ */
+
+/* Rail: horizontal scroll on mobile, plain row on desktop */
+.pp-home-categories .pp-category-rail {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-block: 4px 10px;
+  scrollbar-width: thin;
+}
+
+@media (min-width: 768px) {
+  .pp-home-categories .pp-category-rail {
+    overflow: visible;
+    padding-block: 0;
+  }
+}
+
+/* Flex row of pills instead of the 5-column card grid */
+.pp-home-categories .pp-category-grid {
+  display: flex !important;
+  flex-wrap: wrap;
+  grid-template-columns: none !important;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+}
+
+@media (max-width: 767px) {
+  .pp-home-categories .pp-category-grid {
+    flex-wrap: nowrap;
+    /* single scrollable row on phones */
+  }
+}
+
+/* The pill itself */
+.pp-home-categories .pp-category-tile {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  flex: 0 0 auto;
+  inline-size: auto;
+  min-block-size: 0;
+  min-height: 44px;
+  /* tap target */
+  padding: 6px 16px 6px 6px;
+  border-radius: var(--radius-pill);
+  /* 999px */
+  background: var(--color-surface-0);
+  border: 1px solid var(--color-border-subtle);
+  box-shadow: none;
+  color: var(--color-ink-950);
+  transition:
+    background-color var(--motion-base),
+    border-color var(--motion-base),
+    color var(--motion-base),
+    box-shadow var(--motion-base);
+}
+
+/* Flatten the __top wrapper so its children become direct flex items */
+.pp-home-categories .pp-category-tile__top {
+  display: contents;
+}
+
+/* Remove sequential number + arrow */
+.pp-home-categories .pp-category-tile__num,
+.pp-home-categories .pp-category-tile__arrow {
+  display: none !important;
+}
+
+/* Smaller round icon that fits inside the pill */
+.pp-home-categories .pp-category-tile__icon {
+  block-size: 32px;
+  inline-size: 32px;
+  border-radius: 50%;
+  background: var(--color-mint-100);
+  color: var(--color-forest-800);
+}
+
+.pp-home-categories .pp-category-tile__icon .pp-icon,
+.pp-home-categories .pp-category-tile__icon .pp-mask {
+  block-size: 17px;
+  inline-size: 17px;
+}
+
+/* Label + count inline */
+.pp-home-categories .pp-category-tile__label {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: inherit;
+  display: inline;
+}
+
+.pp-home-categories .pp-category-tile__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  margin: 0;
+}
+
+.pp-home-categories .pp-category-tile__count {
+  font-size: var(--text-caption);
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+/* Hover / focus: filled dark pill */
+.pp-home-categories .pp-category-tile:hover,
+.pp-home-categories .pp-category-tile:focus-visible {
+  background: var(--color-forest-900);
+  border-color: var(--color-forest-900);
+  color: var(--color-surface-0);
+  box-shadow: 0 10px 24px -12px #123b348c;
+  transform: none;
+}
+
+.pp-home-categories .pp-category-tile:hover .pp-category-tile__icon,
+.pp-home-categories .pp-category-tile:focus-visible .pp-category-tile__icon {
+  background: var(--color-forest-700);
+  color: var(--color-mint-400);
+}
+
+.pp-home-categories .pp-category-tile:hover .pp-category-tile__count,
+.pp-home-categories .pp-category-tile:focus-visible .pp-category-tile__count {
+  color: #e4f3ecc7;
+}
+
 .pp-category-rail {
   scroll-snap-type: x proximity;
   scrollbar-width: thin;
@@ -3697,6 +3827,48 @@ body.home .pp-hero__inner {
     inline-size: auto;
     padding: 14px
   }
+}
+
+/* ============================================================
+   Center the Animal Categories section
+   ============================================================ */
+
+/* 1. Section container already uses auto margins — re-affirm it */
+.pp-home-categories .pp-container {
+  margin-inline: auto;
+}
+
+/* 2. Center the heading + subtext block */
+.pp-home-categories .pp-home-head {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .pp-home-categories .pp-home-head--split {
+    justify-content: center;
+    /* overrides space-between */
+    align-items: center;
+    /* overrides flex-end */
+  }
+}
+
+.pp-home-categories .pp-home-head__copy {
+  margin-inline: auto;
+  max-width: 660px;
+  text-align: center;
+}
+
+/* 3. Center the pills row (works for wrapped + single-row modes) */
+.pp-home-categories .pp-category-grid {
+  justify-content: center;
+  justify-content: safe center;
+  /* if it overflows on phones, falls back to start */
+}
+
+.pp-home-categories .pp-container {
+  max-width: calc(960px + 2 * var(--gutter));
 }
 
 @media (min-width:1280px) {
@@ -6101,4 +6273,314 @@ body.home .pp-header.is-scrolled {
   body.home .pp-header.is-scrolled {
     background: var(--color-forest-900) !important;
   }
+}
+
+/* ============================================================
+   Mission panel: container-aligned + rounded image
+   ============================================================ */
+
+/* Inner content now respects the site container (and gutter) */
+.pp-home-mission__inner {
+  max-width: calc(var(--container-wide) + 2 * var(--gutter));
+  padding-inline: var(--gutter);
+  margin-inline: auto;
+  gap: clamp(24px, 4vw, 56px);
+}
+
+/* Rounded image (was sharp) */
+.pp-home-mission__media {
+  border-radius: var(--radius-panel);
+  /* 24px */
+  overflow: hidden;
+  margin: 0;
+}
+
+/* Body: drop the old full-bleed inline padding —
+   the container now provides the gutter */
+.pp-home-mission__body {
+  padding: 0 0 56px;
+}
+
+@media (min-width: 900px) {
+  .pp-home-mission__body {
+    padding: 80px 0;
+  }
+}
+
+/* Space above the mission image (and body, so the row stays aligned) */
+.pp-home-mission__inner {
+  padding-block-start: clamp(24px, 4vw, 48px);
+}
+
+/* ============================================================
+   Latest Pets: force rounded card + rounded image
+   ============================================================ */
+
+.pp-home-latest .pp-pet-card {
+  border-radius: var(--radius-card) !important;
+  overflow: hidden !important;
+  background: var(--color-surface-0) !important;
+}
+
+.pp-home-latest .pp-pet-card__media {
+  /* only top corners — bottom edge meets the card body */
+  border-radius: var(--radius-card) var(--radius-card) 0 0 !important;
+  overflow: hidden !important;
+}
+
+/* Safety net: any stray image or figure inside the section */
+.pp-home-latest .pp-pet-photo,
+.pp-home-latest .pp-pet-card__media img,
+.pp-home-latest figure img {
+  border-radius: 0;
+  /* clipped by media wrapper above */
+  overflow: hidden;
+}
+
+/* ============================================================
+   Magazine section: 3 equal cards (no big/small asymmetry)
+   ============================================================ */
+
+/* 1) Normalize every card to the same vertical layout at all widths */
+.pp-home-magazine .pp-magazine-grid>li,
+.pp-home-magazine .pp-magazine-grid>li:first-child,
+.pp-home-magazine .pp-magazine-grid>li:not(:first-child),
+.pp-home-magazine .pp-magazine-grid>li:nth-child(2) {
+  grid-area: auto !important;
+  grid-column: auto !important;
+  grid-row: auto !important;
+  align-self: stretch !important;
+}
+
+.pp-home-magazine .pp-magazine-grid .pp-magazine-card {
+  border-block-start: 0 !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 12px !important;
+  padding-block: 0 !important;
+  inline-size: 100% !important;
+  block-size: 100% !important;
+}
+
+.pp-home-magazine .pp-magazine-grid .pp-magazine-card__media {
+  aspect-ratio: 16/10 !important;
+  border-radius: var(--radius-card) !important;
+  flex: none !important;
+  inline-size: 100% !important;
+}
+
+.pp-home-magazine .pp-magazine-grid .pp-magazine-card__title {
+  font-size: 1.125rem !important;
+  line-height: 1.65 !important;
+}
+
+.pp-home-magazine .pp-magazine-grid .pp-magazine-card__excerpt {
+  display: block !important;
+  font-size: var(--text-small) !important;
+}
+
+/* 2) Grid: 1 col mobile, 2 col tablet, 3 col desktop */
+@media (min-width: 768px) {
+  .pp-home-magazine .pp-magazine-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 24px !important;
+    align-items: stretch !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pp-home-magazine .pp-magazine-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 24px !important;
+  }
+}
+
+/* ============================================================
+   Final CTA: single centered column — title on top, button below
+   ============================================================ */
+
+.pp-home-cta__inner {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center;
+  text-align: center;
+  gap: 20px;
+  grid-template-columns: none !important;
+  /* kill old 2-col grid */
+}
+
+@media (min-width: 900px) {
+  .pp-home-cta__inner {
+    flex-direction: column !important;
+    gap: 24px;
+  }
+}
+
+/* Copy block: just the title, centered */
+.pp-home-cta__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 680px;
+  margin-inline: auto;
+}
+
+.pp-home-cta__title {
+  text-align: center;
+  margin: 0;
+  max-width: 28ch;
+  /* ~2 short lines */
+  font-size: clamp(1.5rem, 3.4vw, 2.25rem);
+  line-height: 1.45;
+  font-weight: 800;
+  color: var(--color-surface-0);
+}
+
+.pp-home-cta__title span {
+  color: var(--color-mint-400);
+}
+
+/* Action block: button + note stacked and centered */
+.pp-home-cta__action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100%;
+}
+
+.pp-home-cta__actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+}
+
+.pp-home-cta__actions .wp-block-button {
+  margin: 0;
+}
+
+.pp-home-cta__note {
+  text-align: center;
+  margin: 0;
+  max-inline-size: 36ch;
+  font-size: var(--text-caption);
+  color: #e4f3ecb8;
+  line-height: 1.8;
+}
+
+/* ============================================================
+   Buttons: lifted by light — 60% strength of previous pass
+   ============================================================ */
+
+.pp-btn,
+.wp-block-button__link,
+.wp-block-search__button,
+.pp-search-panel__submit,
+.pp-header__cta .wp-block-button__link,
+.pp-hero__actions .wp-block-button__link,
+.pp-home-cta__button .wp-block-button__link,
+.pp-category-tile,
+.pp-chip--active {
+  background-image: linear-gradient(to bottom,
+      rgb(255 255 255 / .10) 0%,
+      rgb(255 255 255 / 0) 55%);
+
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / .18),
+    inset 0 -1px 0 rgb(0 0 0 / .07),
+    0 1px 1px rgb(6 24 20 / .04),
+    0 2px 4px -1px rgb(6 24 20 / .06);
+}
+
+/* Mint / light buttons */
+.pp-header__cta .wp-block-button__link,
+.pp-hero__actions .pp-hero__cta-primary .wp-block-button__link,
+.pp-home-cta__button .wp-block-button__link {
+  background-image: linear-gradient(to bottom,
+      rgb(255 255 255 / .24) 0%,
+      rgb(255 255 255 / 0) 60%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / .33),
+    inset 0 -1px 0 rgb(6 24 20 / .08),
+    0 1px 1px rgb(6 24 20 / .04),
+    0 2px 5px -1px rgb(6 24 20 / .07);
+}
+
+/* Secondary (light surface) */
+.pp-btn--secondary,
+.is-style-secondary .wp-block-button__link {
+  background-image: linear-gradient(to bottom,
+      rgb(255 255 255 / .42) 0%,
+      rgb(255 255 255 / 0) 55%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / .54),
+    inset 0 -1px 0 rgb(21 42 39 / .06),
+    0 1px 1px rgb(21 42 39 / .03),
+    0 2px 4px -1px rgb(21 42 39 / .05);
+}
+
+/* Hero secondary (dark translucent) */
+.pp-hero__actions .is-style-secondary .wp-block-button__link {
+  background-image: linear-gradient(to bottom,
+      rgb(255 255 255 / .06) 0%,
+      rgb(255 255 255 / 0) 55%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / .12),
+    inset 0 -1px 0 rgb(0 0 0 / .11),
+    0 1px 1px rgb(0 0 0 / .06);
+}
+
+/* Ghost — untouched */
+.pp-btn--ghost,
+.pp-btn--ghost:hover {
+  background-image: none;
+  box-shadow: none;
+}
+
+/* Hover */
+.pp-btn:hover,
+.wp-block-button__link:hover,
+.wp-block-search__button:hover,
+.pp-search-panel__submit:hover,
+.pp-header__cta .wp-block-button__link:hover,
+.pp-hero__actions .wp-block-button__link:hover,
+.pp-home-cta__button .wp-block-button__link:hover,
+.pp-category-tile:hover,
+.pp-category-tile:focus-visible,
+.pp-chip--active:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / .25),
+    inset 0 -1px 0 rgb(0 0 0 / .08),
+    0 1px 1px rgb(6 24 20 / .04),
+    0 3px 6px -1px rgb(6 24 20 / .07);
+}
+
+/* Active (pressed) */
+.pp-btn:active,
+.wp-block-button__link:active,
+.wp-block-search__button:active,
+.pp-search-panel__submit:active,
+.pp-category-tile:active,
+.pp-chip--active:active {
+  transform: translateY(0);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / .07),
+    inset 0 1px 2px rgb(0 0 0 / .11),
+    inset 0 -1px 0 rgb(0 0 0 / .04),
+    0 1px 1px rgb(6 24 20 / .03);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-color);
+  /* #246653 */
+  outline-offset: 2px;
+  border-radius: 4px;
 }

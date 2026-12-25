@@ -96,7 +96,7 @@ function pepepet_core_handle_submission() {
 		}
 		$type_term = $values['type'] ? get_term( (int) $values['type'], 'pet_type' ) : null;
 		if ( ! $type_term || is_wp_error( $type_term ) ) {
-			$errors['pp_type'] = 'نوع حیوان را انتخاب کنید.';
+			$errors['pp_type'] = 'نوع پت را انتخاب کنید.';
 		}
 		$location_term = $values['location'] ? get_term( (int) $values['location'], 'pet_location' ) : null;
 		if ( ! $location_term || is_wp_error( $location_term ) ) {
@@ -511,7 +511,7 @@ function pepepet_core_submission_html() {
 	$out .= '<fieldset class="pp-step" data-pp-step="1"><legend class="pp-step__legend">' . esc_html( 'مرحله ۱: اطلاعات حیوان' ) . '</legend>';
 	$out .= '<div class="pp-field"><label class="pp-label" for="pp-name">نام حیوان</label><input class="pp-input" type="text" id="pp-name" name="pp_name" value="' . esc_attr( $values['name'] ) . '" required maxlength="80"' . pepepet_core_field_aria( $errors, 'pp_name' ) . '>' . pepepet_core_field_error( $errors, 'pp_name' ) . '</div>';
 	$out .= '<div class="pp-form-grid">';
-	$out .= '<div class="pp-field"><label class="pp-label" for="pp-type">نوع حیوان</label><select class="pp-select" id="pp-type" name="pp_type" required' . pepepet_core_field_aria( $errors, 'pp_type' ) . '><option value="">انتخاب کنید</option>' . $type_options . '</select>' . pepepet_core_field_error( $errors, 'pp_type' ) . '</div>';
+	$out .= '<div class="pp-field"><label class="pp-label" for="pp-type">نوع پت</label><select class="pp-select" id="pp-type" name="pp_type" required' . pepepet_core_field_aria( $errors, 'pp_type' ) . '><option value="">انتخاب کنید</option>' . $type_options . '</select>' . pepepet_core_field_error( $errors, 'pp_type' ) . '</div>';
 	$out .= '<div class="pp-field"><label class="pp-label" for="pp-breed">نژاد (اختیاری)</label><input class="pp-input" type="text" id="pp-breed" name="pp_breed" value="' . esc_attr( $values['breed'] ) . '" maxlength="80"></div>';
 	$out .= '<div class="pp-field"><label class="pp-label" for="pp-sex">جنسیت</label><select class="pp-select" id="pp-sex" name="pp_sex" required' . pepepet_core_field_aria( $errors, 'pp_sex' ) . '>' . $sex_options . '</select>' . pepepet_core_field_error( $errors, 'pp_sex' ) . '</div>';
 	$out .= '<div class="pp-field"><label class="pp-label" for="pp-age">سن تقریبی</label><select class="pp-select" id="pp-age" name="pp_age" required' . pepepet_core_field_aria( $errors, 'pp_age' ) . '>' . $age_options . '</select>' . pepepet_core_field_error( $errors, 'pp_age' ) . '</div>';
@@ -541,7 +541,7 @@ function pepepet_core_submission_html() {
 	$out .= '<div class="pp-field"><label class="pp-label" for="pp-caretaker-name">نام نمایشی شما (عمومی)</label><input class="pp-input" type="text" id="pp-caretaker-name" name="pp_caretaker_name" value="' . esc_attr( $default_name ) . '" required maxlength="80" autocomplete="name"' . pepepet_core_field_aria( $errors, 'pp_caretaker_name' ) . '>' . pepepet_core_field_error( $errors, 'pp_caretaker_name' ) . '</div>';
 	$out .= '<div class="pp-field"><label class="pp-label" for="pp-phone">شماره تماس (خصوصی)</label><input class="pp-input pp-input--ltr" type="tel" id="pp-phone" name="pp_phone" value="' . esc_attr( $default_phone ) . '" inputmode="tel" dir="ltr" placeholder="09121234567" required maxlength="16" autocomplete="tel"' . pepepet_core_field_aria( $errors, 'pp_phone' ) . '><p class="pp-help">' . pepepet_core_icon( 'shield-check' ) . '<span>شماره تماس شما عمومی نمی‌شود و فقط از طریق فرم درخواست سرپرستی در اختیار متقاضیان قرار می‌گیرد.</span></p>' . pepepet_core_field_error( $errors, 'pp_phone' ) . '</div>';
 	$out .= '<div class="pp-field"><label class="pp-label" for="pp-email">ایمیل (اختیاری، خصوصی)</label><input class="pp-input pp-input--ltr" type="email" id="pp-email" name="pp_email" value="' . esc_attr( $default_email ) . '" dir="ltr" autocomplete="email"' . pepepet_core_field_aria( $errors, 'pp_email' ) . '>' . pepepet_core_field_error( $errors, 'pp_email' ) . '</div>';
-	$out .= '<div class="pp-notice">' . pepepet_core_icon( 'info' ) . '<p><strong>چه اطلاعاتی عمومی می‌شود؟</strong> نام حیوان، داستان، عکس‌ها، شهر یا استان، نوع حیوان، سن، جنسیت، اطلاعات سلامت و نام نمایشی شما. شماره تماس و ایمیل شما هرگز به‌صورت عمومی نمایش داده نمی‌شود.</p></div>';
+	$out .= '<div class="pp-notice">' . pepepet_core_icon( 'info' ) . '<p><strong>چه اطلاعاتی عمومی می‌شود؟</strong> نام حیوان، داستان، عکس‌ها، شهر یا استان، نوع پت، سن، جنسیت، اطلاعات سلامت و نام نمایشی شما. شماره تماس و ایمیل شما هرگز به‌صورت عمومی نمایش داده نمی‌شود.</p></div>';
 	$out .= '<div class="pp-form-nav"><button class="pp-btn pp-btn--secondary" type="button" data-pp-step-prev>مرحله قبل</button><button class="pp-btn pp-btn--primary" type="button" data-pp-step-next>مرحله بعد</button></div>';
 	$out .= '</fieldset>';
 
